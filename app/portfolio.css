@@ -515,6 +515,9 @@
 .project-visual.health {
   background: linear-gradient(135deg, #6b7770, #1a211e);
 }
+.project-visual.remote-code {
+  background: radial-gradient(at top right, #59618e, #1b1d2c);
+}
 .project-visual svg {
   width: 100%;
   fill: none;

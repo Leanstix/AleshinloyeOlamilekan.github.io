@@ -37,7 +37,13 @@ function ProjectVisual({ project }) {
     );
   return (
     <div className={`project-visual ${project.kind}`} aria-hidden="true">
-      {project.kind === "testing" ? (
+      {project.kind === "remote-code" ? (
+        <>
+          <span>REMOTE CODE</span>
+          <code>AI conversations<br />Terminals and app windows</code>
+          <small>VS Code extension · npm CLI</small>
+        </>
+      ) : project.kind === "testing" ? (
         <>
           <span>pytest</span>
           <code>
