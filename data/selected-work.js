@@ -1,6 +1,27 @@
 // Curated homepage summaries. The complete work history remains on /resume/.
 export const selectedWork = [
   {
+    title: "Remote Code",
+    category: "Open source / Developer tools",
+    kind: "remote-code",
+    description:
+      "Monitor and interact with coding assistants, terminals, and selected app windows on your workstation from a phone or browser.",
+    stack: "TypeScript · React · React Native · Node.js · WebSockets · PostgreSQL",
+    contribution:
+      "Built the workstation agent, authenticated relay, web and Android clients, and VS Code extension. Published the agent on npm and the extension on the Visual Studio Marketplace.",
+    challenge:
+      "Keeping shared sources isolated, preserving input order, and recovering from network changes while letting users explicitly choose what to share and control.",
+    links: [
+      { label: "Open Remote Code", href: "https://remote-code-web.vercel.app/" },
+      {
+        label: "VS Code Marketplace",
+        href: "https://marketplace.visualstudio.com/items?itemName=AleshinloyeOlamilekan.remote-code-vscode",
+      },
+      { label: "npm agent", href: "https://www.npmjs.com/package/@remote-code/agent" },
+      { label: "View source", href: "https://github.com/Leanstix/remote-code-agent" },
+    ],
+  },
+  {
     title: "VendorizeMe",
     category: "Product engineering / Marketplace",
     kind: "payments",
