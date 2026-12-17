@@ -9,6 +9,7 @@ export const profile = {
   resume: "resume/",
   github: "https://github.com/Leanstix",
   linkedin: "https://www.linkedin.com/in/aleshinloye-olamilekan-765855218",
+  instagram: "https://www.instagram.com/the.aleshinloye/",
   twitter: "https://x.com/Aleshinloy7974",
   headline: "Thoughtful interfaces. Dependable systems.",
   summary:
