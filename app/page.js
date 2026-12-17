@@ -387,6 +387,13 @@ export default function Home() {
                 >
                   X <ExternalArrow />
                 </a>
+                <a
+                  href={profile.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Instagram <ExternalArrow />
+                </a>
               </div>
               <p className="location">
                 Based in Ibadan, Nigeria.
