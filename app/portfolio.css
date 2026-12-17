@@ -695,7 +695,8 @@
 }
 .social-links {
   display: flex;
-  gap: 25px;
+  flex-wrap: wrap;
+  gap: 14px 25px;
   margin: 25px 0 55px;
   font-size: 14px;
 }
