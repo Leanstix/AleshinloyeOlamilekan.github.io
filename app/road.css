@@ -1,0 +1,104 @@
+.rd {
+  --sign: #0b6b3f;
+  --paint: #ffffff;
+  --ink: #1c2422;
+  --amber: #f7bd2c;
+  --bar: 58px;
+  position: relative;
+  color: var(--ink);
+  font-family: var(--overpass), Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  background: linear-gradient(#5f9fb5, #ffc98f 55%, #b4532a 56%) fixed;
+}
+.rd p, .rd dd { margin: 0; line-height: 1.5; text-wrap: pretty; }
+.rd h1, .rd h2, .rd h3, .rd dl, .rd ol { margin: 0; padding: 0; }
+.rd ol { list-style: none; }
+.rd :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.rd-skip { position: fixed; z-index: 60; top: -90px; left: 12px; padding: 12px 18px; background: var(--ink); color: #fff; }
+.rd-skip:focus { top: 12px; }
+
+.rd-view { position: fixed; inset: 0; width: 100%; height: 100lvh; opacity: 0; transition: opacity 0.9s; }
+.rd-view[data-state="ready"] { opacity: 1; }
+
+.rd-top { position: fixed; z-index: 20; top: 14px; left: 0; right: 0; padding: 0 clamp(14px, 3vw, 44px); display: flex; justify-content: space-between; gap: 16px; pointer-events: none; }
+.rd-top > * { pointer-events: auto; background: var(--sign); color: var(--paint); border-radius: 9px; box-shadow: inset 0 0 0 2px var(--sign), inset 0 0 0 4px var(--paint); font-weight: 700; font-size: 17px; }
+.rd-top a { display: inline-flex; align-items: center; min-height: 48px; padding: 3px 15px 0; }
+.rd-top nav a:hover, .rd-top > a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+
+/* Road signs on two posts. Leave a stretch of open road between them. */
+.rd-stop { position: relative; padding: 0 clamp(14px, 3vw, 44px); margin-bottom: 150vh; scroll-margin-top: 90px; }
+.rd-sign { position: relative; width: min(600px, 45vw); }
+.rd-sign::before { content: ""; position: absolute; z-index: -1; top: 40px; bottom: -50vh; left: 14%; right: 14%; border: solid #8f9797; border-width: 0 13px; mask: linear-gradient(#000 calc(100% - 45vh), #0000); }
+.rd-sign, .rd-hello { z-index: 1; isolation: isolate; }
+.rd-sign > header, .rd-hello { background: var(--sign); color: var(--paint); border-radius: 20px; padding: 32px 34px 30px; box-shadow: inset 0 0 0 5px var(--sign), inset 0 0 0 9px var(--paint); }
+.rd-sign h2 { font-size: clamp(38px, 4.3vw, 66px); font-weight: 800; line-height: 1; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.rd-sign h2 + p { margin-top: 14px; font-size: clamp(19px, 1.45vw, 22px); font-weight: 500; line-height: 1.4; }
+.rd-plate { margin-top: 16px; padding: 12px 34px 20px; background: var(--paint); border-radius: 14px; box-shadow: inset 0 0 0 4px var(--paint), inset 0 0 0 7px var(--ink); }
+.rd-plate > *, .rd-plate dl > * { padding: 16px 0; }
+.rd-plate > * + *, .rd-plate dl > * + * { border-top: 2px solid #d5dad6; }
+.rd-plate dl { padding: 0; }
+.rd-plate h3, .rd-plate dt { font-size: 20px; font-weight: 800; line-height: 1.25; }
+.rd-plate h3 a { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--amber); text-underline-offset: 4px; }
+.rd-plate h3 a:hover { background: var(--amber); }
+.rd-plate h3 + p { margin-top: 4px; }
+.rd-plate .rd-status { font-weight: 700; margin-top: 4px; }
+.rd .rd-links { display: flex; flex-wrap: wrap; gap: 9px; }
+.rd-links a, .rd-go { display: inline-flex; align-items: center; min-height: 46px; padding: 4px 18px 0; background: var(--amber); color: var(--ink); border-radius: 7px; font-weight: 800; font-size: 17px; transition: background 0.15s; }
+.rd-links a:hover, .rd-go:hover { background: #ffdc7d; }
+
+.rd-start { min-height: 100svh; display: flex; align-items: flex-end; padding-bottom: calc(var(--bar) + 24px); margin-bottom: 110vh; }
+.rd-hello { max-width: 560px; padding: 26px 30px; }
+.rd-hello h1 { font-size: clamp(27px, 2.5vw, 38px); font-weight: 800; line-height: 1.05; letter-spacing: -0.015em; }
+.rd-hello p { margin: 10px 0 18px; font-size: 19px; font-weight: 500; line-height: 1.4; }
+.rd-end { margin: 30vh 0 0; min-height: 100svh; scroll-margin-top: 0; padding-bottom: calc(var(--bar) + 28px); display: flex; align-items: flex-end; }
+.rd-end .rd-sign::before { display: none; }
+.rd-mail { display: inline-block; margin: 16px 0 20px; font-size: clamp(23px, 2.1vw, 31px); font-weight: 800; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; overflow-wrap: anywhere; }
+.rd-mail:hover { color: var(--amber); }
+
+/* The dashboard: a strip of road with every stop on it */
+.rd-dash { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; height: var(--bar); display: flex; align-items: center; gap: clamp(18px, 3vw, 44px); padding: 0 clamp(14px, 3vw, 44px); background: #2b2d2d; color: #fff; }
+.rd-route { position: relative; flex: 1; height: 100%; margin: 0 10px; background: repeating-linear-gradient(90deg, var(--amber) 0 16px, #0000 16px 30px) 0 50% / 100% 3px no-repeat; }
+.rd-route ol { position: absolute; inset: 0; display: flex; justify-content: space-between; }
+.rd-route li { position: relative; width: 0; }
+.rd-route a { position: absolute; top: 0; left: -22px; width: 44px; height: 100%; display: grid; place-items: center; }
+.rd-route a::before { content: ""; width: 14px; height: 14px; background: #fff; border-radius: 50%; box-shadow: 0 0 0 4px #2b2d2d; transition: transform 0.15s; }
+.rd-route a[aria-current]::before { background: var(--amber); }
+.rd-route a:hover::before { transform: scale(1.4); }
+.rd-route span { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); padding: 7px 13px 4px; background: var(--sign); border-radius: 7px; font-size: 16px; font-weight: 700; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.12s; }
+.rd-route a:hover span, .rd-route a:focus-visible span { opacity: 1; }
+.rd-route li:first-child span { left: 0; transform: none; }
+.rd-route li:last-child span { left: auto; right: 0; transform: none; }
+.rd-route > i { position: absolute; top: 50%; left: calc(var(--at, 0) * 100%); width: 38px; height: 19px; margin: -10px 0 0 -19px; border-radius: 5px 8px 8px 5px; background: linear-gradient(90deg, #f3e2b8 0 24%, #22302f 24% 32%, #f3e2b8 32% 62%, #22302f 62% 72%, #0000 72%), #8f2329; box-shadow: 0 0 0 3px #2b2d2d; pointer-events: none; }
+.rd-view[data-state="plain"] + .rd-dash i { display: none; }
+.rd-horn { min-width: 86px; height: 44px; padding: 3px 18px 0; border: 0; border-radius: 22px; background: #e4572e; color: #1b0c06; font: 800 18px var(--overpass), Arial, sans-serif; cursor: pointer; touch-action: manipulation; }
+.rd-horn:hover { background: #ff7a4f; }
+.rd-horn:active { transform: scale(0.94); }
+
+@media (max-width: 860px) {
+  .rd { font-size: 17px; }
+  .rd-top { top: 8px; padding: 0 8px; }
+  .rd-top > a { display: none; }
+  .rd-top nav { width: 100%; display: flex; justify-content: space-between; padding: 0 6px; }
+  .rd-top a { padding: 3px 9px 0; font-size: 16px; }
+  .rd-stop { padding-left: 10px; padding-right: 10px; margin-bottom: 120vh; scroll-margin-top: 46svh; }
+  .rd-start { padding-bottom: calc(var(--bar) + 10px); margin-bottom: 90vh; }
+  .rd-end { margin: 40vh 0 0; scroll-margin-top: 0; padding-bottom: calc(var(--bar) + 10px); }
+  .rd-sign { width: 100%; }
+  .rd-sign::before { bottom: -14vh; mask: linear-gradient(#000 calc(100% - 13vh), #0000); }
+  .rd-sign > header, .rd-hello { padding: 24px 22px 22px; border-radius: 16px; }
+  .rd-plate { padding: 10px 22px 14px; }
+  .rd-hello { width: 100%; }
+  .rd-hello p { font-size: 17px; }
+  .rd-route { background: linear-gradient(var(--amber), var(--amber)) 0 50% / 100% 2px no-repeat; }
+  .rd-route a { left: -14px; width: 28px; }
+  .rd-route a::before { width: 10px; height: 10px; }
+  .rd-route > i { width: 30px; margin-left: -15px; }
+}
+@media (max-width: 370px) {
+  .rd-top nav { padding: 0 2px; }
+  .rd-top a { padding: 3px 7px 0; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd *, .rd-view { transition: none !important; }
+}

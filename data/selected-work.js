@@ -40,6 +40,29 @@ export const selectedWork = [
       "Keeping payment capture, webhook verification, duplicate safeguards, and payout states consistent across the booking lifecycle. Search stays grounded in database queries, with optional AI-assisted intent parsing.",
   },
   {
+    title: "SchoolPay",
+    category: "Full stack / School payments",
+    kind: "allowance",
+    status: "In development. Payments run in Paystack’s test mode.",
+    description:
+      "School payments for Nigerian schools. Parents pay fees and other invoices straight into the school’s own account, load a food allowance for the canteen, and see where every naira goes.",
+    stack: "Python · FastAPI · PostgreSQL · Redis · Next.js · React Native · Paystack",
+    contribution:
+      "Wrote most of the code across the FastAPI backend, the school and operator dashboards, and the parent and vendor mobile apps. That includes the automatic Paystack subaccounts, fee payments, refunds, bank payouts, student purchase PINs, supervisor approvals, and live support chat.",
+    notes: [
+      {
+        title: "Fees go straight to the school",
+        body: "When a school adds its bank account, Paystack confirms who owns it. If the name matches, SchoolPay opens a Paystack subaccount for the school automatically. If it doesn’t, a person checks it first. From then on, term fees and any other invoice go into that subaccount, and Paystack sends the money on to the school’s bank the next business day. SchoolPay never holds it or takes a cut.",
+      },
+      {
+        title: "Nothing hidden",
+        body: "Parents see the bill, Paystack’s fee, and the total before they pay. Afterwards they see the receipt, every canteen purchase, and anything reversed. Schools see each invoice, payment, and refund request. Corrections are added as new entries, so the history stays complete.",
+      },
+    ],
+    challenge:
+      "Money belonging to parents, schools, and canteen vendors has to stay separate and always add up. Every movement is a balanced ledger entry that can be reversed but never edited, and a parent’s limits are checked again at the moment of purchase.",
+  },
+  {
     title: "Visitly",
     category: "Full stack / Multi-tenant platform",
     kind: "access",

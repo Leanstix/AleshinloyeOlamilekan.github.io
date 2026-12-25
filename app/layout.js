@@ -1,4 +1,13 @@
+import localFont from "next/font/local";
 import "./globals.css";
+
+const chango = localFont({ src: "./fonts/chango.woff2", variable: "--chango", display: "swap" });
+const overpass = localFont({
+  src: "./fonts/overpass.woff2",
+  variable: "--overpass",
+  weight: "100 900",
+  display: "swap",
+});
 
 const basePath =
   process.env.GITHUB_ACTIONS === "true"
@@ -19,9 +28,11 @@ export const metadata = {
   },
 };
 
+export const viewport = { themeColor: "#0b6b3f" };
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${chango.variable} ${overpass.variable}`}>
       <body>{children}</body>
     </html>
   );
