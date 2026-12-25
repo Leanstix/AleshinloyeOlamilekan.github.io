@@ -1,0 +1,209 @@
+.resumePage {
+  padding-top: 0;
+  padding-bottom: 60px;
+}
+.resumeHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.resumeDocument {
+  max-width: 960px;
+  margin: 60px auto 0;
+}
+.resumeHero {
+  padding-bottom: 35px;
+  border-bottom: 1px solid var(--line);
+}
+.resumeHero h1 {
+  font-size: clamp(34px, 5vw, 58px);
+  letter-spacing: -2px;
+  line-height: 1.1;
+}
+.resumeRole {
+  color: var(--accent);
+  font-size: 18px;
+  margin-top: 15px;
+}
+.resumeSummary {
+  color: var(--muted);
+  line-height: 1.7;
+  margin-top: 20px;
+  max-width: 760px;
+}
+.resumeContact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 22px;
+  font-size: 12px;
+}
+.resumeContact a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.resumeSection {
+  padding: 35px 0;
+  border-bottom: 1px solid var(--line);
+}
+.resumeSection h2 {
+  font-size: 26px;
+  letter-spacing: -0.5px;
+  margin-bottom: 25px;
+}
+.resumeStrengths,
+.resumeProjects,
+.resumeSkillGroups,
+.resumeProof {
+  display: grid;
+  gap: 22px;
+}
+.resumeStrengths {
+  grid-template-columns: repeat(3, 1fr);
+}
+.resumeStrengths div,
+.resumeProjects article,
+.resumeSkillGroups article,
+.resumeProof article {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.resumeTimeline {
+  display: grid;
+  gap: 30px;
+}
+.resumeTimeline article {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 150px 1fr;
+}
+.resumeTimeline h3,
+.resumeProjects h3,
+.resumeSkillGroups h3,
+.resumeProof h3 {
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+.resumeTimeline ul,
+.resumeProjects ul {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 14px 0 0;
+  padding-left: 18px;
+}
+.resumeTimeline li + li,
+.resumeProjects li + li {
+  margin-top: 7px;
+}
+.resumeProjects {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+.resumeProjects article {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.resumeProjects h3 {
+  margin-top: 8px;
+}
+.resumeSkillGroups {
+  grid-template-columns: repeat(3, 1fr);
+}
+.resumeSkillGroups article div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+}
+.resumeSkillGroups span {
+  font-size: 12px;
+}
+.resumeProof {
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (max-width: 800px) {
+  .resumeHeader {
+    flex-wrap: wrap;
+  }
+  .resumeStrengths,
+  .resumeSkillGroups {
+    grid-template-columns: 1fr;
+  }
+  .resumeDocument {
+    margin-top: 40px;
+  }
+  .resumeTimeline article {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+@media (max-width: 600px) {
+  .resumeHeader .site-nav {
+    gap: 20px;
+  }
+  .resumeProjects,
+  .resumeProof {
+    grid-template-columns: 1fr;
+  }
+  .resumeHero h1 {
+    font-size: 38px;
+  }
+  .resumeSection {
+    padding: 28px 0;
+  }
+}
+@media print {
+  .resumePage {
+    padding: 0;
+    background: white;
+    color: black;
+  }
+  .resumeHeader {
+    display: none;
+  }
+  .resumeDocument {
+    margin: 0;
+    max-width: none;
+  }
+  .resumeHero h1 {
+    font-size: 30px;
+  }
+  .resumeSection h2 {
+    font-size: 19px;
+    break-after: avoid;
+  }
+  .resumeHero,
+  .resumeSection {
+    padding: 18px 0;
+  }
+  .resumeTimeline article,
+  .resumeProjects article,
+  .resumeProof article {
+    break-inside: avoid;
+  }
+  .resumeContact {
+    font-size: 10px;
+  }
+  .resumeStrengths div,
+  .resumeProjects article,
+  .resumeTimeline ul {
+    font-size: 10px;
+    color: #333;
+  }
+  .resumeProjects {
+    display: block;
+  }
+  .resumeProjects article {
+    margin-bottom: 15px;
+  }
+  .resumeSkillGroups {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
