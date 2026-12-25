@@ -1,11 +1,11 @@
 :root {
-  --bg: #f5f3ed;
-  --text: #252821;
-  --muted: #63655d;
-  --line: #d4d5cb;
-  --accent: #4f6043;
+  --bg: #eef2f8;
+  --text: #0d1440;
+  --muted: #4a5480;
+  --line: #c3d0ec;
+  --accent: #2c43a8;
   --serif: Georgia, "Times New Roman", serif;
-  --sans: Arial, Helvetica, sans-serif;
+  --sans: var(--familjen), var(--familjen-ext), Arial, Helvetica, sans-serif;
 }
 * {
   box-sizing: border-box;
@@ -22,8 +22,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 ::selection {
-  background: #d8e2c9;
-  color: #252821;
+  background: #c3d0ec;
+  color: #0d1440;
 }
 a {
   color: inherit;
