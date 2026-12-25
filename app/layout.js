@@ -1,4 +1,12 @@
+import localFont from "next/font/local";
 import "./globals.css";
+
+const schibsted = localFont({
+  src: "./fonts/schibsted.woff2",
+  variable: "--schibsted",
+  weight: "400 900",
+  display: "swap",
+});
 
 const basePath =
   process.env.GITHUB_ACTIONS === "true"
@@ -19,9 +27,11 @@ export const metadata = {
   },
 };
 
+export const viewport = { themeColor: "#ff8a6b" };
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={schibsted.variable}>
       <body>{children}</body>
     </html>
   );

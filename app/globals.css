@@ -1,11 +1,11 @@
 :root {
-  --bg: #f5f3ed;
-  --text: #252821;
+  --bg: #ffffff;
+  --text: #1d1033;
   --muted: #63655d;
   --line: #d4d5cb;
-  --accent: #4f6043;
+  --accent: #1d1033;
   --serif: Georgia, "Times New Roman", serif;
-  --sans: Arial, Helvetica, sans-serif;
+  --sans: var(--schibsted), Arial, Helvetica, sans-serif;
 }
 * {
   box-sizing: border-box;

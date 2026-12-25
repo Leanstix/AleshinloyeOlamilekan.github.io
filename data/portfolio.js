@@ -65,6 +65,20 @@ export const projects = [
     ],
   },
   {
+    title: "SchoolPay",
+    tag: "FastAPI - PostgreSQL - Next.js - React Native - Paystack",
+    description:
+      "School payments platform for Nigerian schools. Parents pay fees and other invoices straight into the school's own account, and load food allowances for cashless canteen checkout. In development, with payments running in Paystack's test mode.",
+    bullets: [
+      "Wrote most of the code across a FastAPI backend, school and operator dashboards in Next.js, and React Native apps for parents and canteen vendors.",
+      "Automated school onboarding for payments: verifies the bank account name with Paystack, opens the school's subaccount when it matches, and routes every invoice payment into it for next-business-day settlement, without the platform holding the funds.",
+      "Made costs visible to parents by showing Paystack's fee and the total before payment, with receipts and reversals kept in an append-only history.",
+      "Built parent-to-child linking, student purchase PINs, supervisor approvals at the till, and invoice management.",
+      "Extended a double-entry ledger to cover school subaccounts, payer fees, refunds, vendor payments, and bank payouts through Paystack.",
+      "Added refund alerts, numbered support tickets with attachments, and live chat over WebSockets across all four apps.",
+    ],
+  },
+  {
     title: "Visitor Management System",
     tag: "Next.js - Django - PostgreSQL - Multi-tenant SaaS",
     description:
