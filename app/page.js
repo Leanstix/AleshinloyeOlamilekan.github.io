@@ -301,6 +301,11 @@ export default function Home() {
             <a className="portfolio-button" href={asset("resume/")}>
               Full experience & résumé <ExternalArrow />
             </a>
+            <p>
+              <a href={asset("images/alx-founder-academy-2026.webp")}>
+                ALX Founder Academy certificate <ExternalArrow />
+              </a>
+            </p>
           </div>
         </section>
         <section className="portfolio-contact section-space" id="contact">

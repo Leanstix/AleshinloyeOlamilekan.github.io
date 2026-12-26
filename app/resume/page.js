@@ -168,6 +168,14 @@ export default function ResumePage() {
 
         <Section title="Education and Recognition">
           <div className={styles.resumeProof}>
+            <article>
+              <p className="sectionKicker">Certification</p>
+              <h3>ALX Founder Academy</h3>
+              <p>
+                <a href="../images/alx-founder-academy-2026.webp">Certificate of Achievement</a>
+                {" · 18 December 2026"}
+              </p>
+            </article>
             {proof.map((item) => (
               <article key={item.title}>
                 <p className="sectionKicker">{item.label}</p>
